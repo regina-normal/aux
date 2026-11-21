@@ -117,14 +117,16 @@ print DOCKERFILE $dockerdata;
 close(DOCKERFILE);
 
 my $tag = ($dist eq 'arch' ? "$imagetype/$dist" : "$imagetype/$dist:$relarch");
-my $networkPatch = ($release eq '44' and $usearch eq 'aarch64');
 
-# On Fedora 44 on arm64 (and nowhere else), dnf times out with a curl error
-# (could not resolve host: mirrors.fedoraproject.org).  When manually running
-# the docker image base/fedora:44, this error does not occur.  It would be nice
-# to properly diagnose it, but this is a very specific case that will become
-# irrelevant soon once Fedora 44 passes its end-of-life.  So for now we just
-# use the host networking in this case (which does work).
+# On a couple of older RPM-based distros, dnf/zypper fail with curl timeouts
+# on my ARM-based VMs.  When manually running the relevant base docker images,
+# nothing goes wrong.  It would be nice to properly diagnose these errors, but
+# they are perhaps very specific cases that will become irrelevant soon once the
+# relevant distros pass end-of-life.  So for now we just use the host networking
+# in these cases (which does work).
+my $networkPatch = (($release eq '44' or $release eq '43' or $release eq '16.0')
+    and $usearch eq 'aarch64');
+
 if ($networkPatch) {
     print("Building $tag using host network...\n\n");
 } else {
