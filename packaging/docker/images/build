@@ -117,13 +117,27 @@ print DOCKERFILE $dockerdata;
 close(DOCKERFILE);
 
 my $tag = ($dist eq 'arch' ? "$imagetype/$dist" : "$imagetype/$dist:$relarch");
-print("Building $tag...\n\n");
+my $networkPatch = ($release eq '44' and $usearch eq 'aarch64');
+
+# On Fedora 44 on arm64 (and nowhere else), dnf times out with a curl error
+# (could not resolve host: mirrors.fedoraproject.org).  When manually running
+# the docker image base/fedora:44, this error does not occur.  It would be nice
+# to properly diagnose it, but this is a very specific case that will become
+# irrelevant soon once Fedora 44 passes its end-of-life.  So for now we just
+# use the host networking in this case (which does work).
+if ($networkPatch) {
+    print("Building $tag using host network...\n\n");
+} else {
+    print("Building $tag...\n\n");
+}
 
 if ($dryrun) {
     print "Saved Dockerfile as: $dockerfile\n";
 } else {
-    system('docker', 'build', '--progress=plain', '-t', $tag, '-f', $dockerfile,
-        $context) and die "The call to 'docker build ...' failed";
+    my @args = ('docker', 'build', '--progress=plain');
+    $networkPatch and push @args, '--network=host';
+    push @args, ('-t', $tag, '-f', $dockerfile, $context);
+    system(@args) and die "The call to 'docker build ...' failed";
     unlink($dockerfile) or die "Could not remove $dockerfile";
 }
 
@@ -990,7 +1004,7 @@ sub regina {
         ($needQt or ($needKDE and $useKDE == 4)) and $pkgs .= ' desktop-file-utils';
         $needXML and $pkgs .= ' libxml2-devel zlib-devel';
         $needXSLT and $pkgs .= ' libxslt';
-        $needLZMA and $pkgs .= ' liblzma-devel';
+        $needLZMA and $pkgs .= ' xz-devel';
         $needKVStore and $pkgs .= ' tokyocabinet-devel pkgconfig';
         $needCppUnit and $pkgs .= ' cppunit-devel';
         $needGraphvizLibs and $pkgs .= ' graphviz-devel';
@@ -1040,7 +1054,7 @@ sub regina {
         $pkgs .= ' sed gmp-devel';
         $needXML and $pkgs .= ' libxml2-devel zlib-devel';
         $needXSLT and $pkgs .= ' libxslt-tools';
-        $needLZMA and $pkgs .= ' liblzma-devel';
+        $needLZMA and $pkgs .= ' xz-devel';
         # KVStore is messy on openSUSE.  We deal with it below.
         $needCppUnit and $pkgs .= ' cppunit-devel';
         $needGraphvizLibs and $pkgs .= ' graphviz-devel';
