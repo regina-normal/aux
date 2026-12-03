@@ -1,5 +1,16 @@
 Doxygen versions [regina needs 1.9.2]
 
+1.80.0:
+  - Fedora 45
+1.16.1
+  - Fedora 44
+1.15.0:
+  - Ubuntu stonking (26.10)
+  - Ubuntu resolute (26.04 LTS)
+1.14.0:
+  - Fedora 43
+  - openSUSE Leap 16.1
+  - openSUSE Leap 16.0
 1.13.2:
   - Fedora 42
 1.12.0:
@@ -7,6 +18,7 @@ Doxygen versions [regina needs 1.9.2]
 1.10.0:
   - Fedora 40
 1.9.8:
+  - Debian trixie
   - Ubuntu noble (24.04 LTS)
 1.9.7:
   - Fedora 39

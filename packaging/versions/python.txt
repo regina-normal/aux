@@ -1,5 +1,21 @@
 Python versions [regina needs 3.7]:
 
+3.15.0:
+  - Fedora 45
+3.14.8:
+  - Ubuntu stonking (26.10)
+3.14.4:
+  - Ubuntu resolute (26.04 LTS)
+3.14.3:
+  - Fedora 44
+3.14.0:
+  - Fedora 43
+3.13.14:
+  - openSUSE Leap 16.0 (yes, this is back to front)
+3.13.13:
+  - openSUSE Leap 16.1
+3.13.5:
+  - Debian trixie
 3.13.2:
   - Fedora 42
 3.13.0:

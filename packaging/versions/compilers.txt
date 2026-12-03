@@ -1,20 +1,42 @@
 GCC versions seen in the wild:
 
-15.0.1:
+16.2.x:
+  - Fedora 45
+16.0.x:
+  - Fedora 44
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
+15.3.x:
+  - opensuse Leap 16.1
+  - opensuse Leap 16.0
+  - Ubuntu stonking (26.10)
+15.2.x:
+  - Fedora 43
+  - Ubuntu resolute (26.04 LTS)
+15.0.x:
   - Fedora 42
-14.2.1:
+14.3.x:
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
+14.2.x:
+  - Debian trixie
   - Fedora 41
-14.0.1:
+  - OPTIONAL Ubuntu noble (24.04 LTS)
+14.0.x:
   - Fedora 40
 14-pre:
   - OPTIONAL Ubuntu noble (24.04 LTS)
-13.2.1:
-  - Fedora 39
-13.2.0:
+13.4.x:
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
+13.3.x:
+  - OPTIONAL Debian trixie
   - Ubuntu noble (24.04 LTS)
-13.0.1:
+13.2.x:
+  - Fedora 39
+13.0.x:
   - Fedora 38
-12.3.x:
+12.5.x:
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
+12.4.x:
+  - OPTIONAL Debian trixie
   - OPTIONAL Ubuntu noble (24.04 LTS)
 12.2.x:
   - Debian bookworm
@@ -23,8 +45,9 @@ GCC versions seen in the wild:
   - Fedora 36
 12 (prerelease):
   - OPTIONAL Ubuntu jammy (22.04 LTS)
-11.4.x:
+11.5.x:
   - OPTIONAL Ubuntu noble (24.04 LTS)
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
 11.3.x:
   - OPTIONAL Debian bookworm
 11.2.x:
@@ -55,10 +78,23 @@ GCC versions seen in the wild:
 
 Clang versions seen in the wild (debian/ubuntu only):
 
+22.1.x:
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
+21.1.x:
+  - Ubuntu resolute (26.04 LTS)
+20.1.x:
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
+19.1.x:
+  - Debian trixie
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
 18.1.x:
+  - OPTIONAL Debian trixie
   - Ubuntu noble (24.04 LTS)
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
 17.0.x:
+  - OPTIONAL Debian trixie
   - OPTIONAL Ubuntu noble (24.04 LTS)
+  - OPTIONAL Ubuntu resolute (26.04 LTS)
 16.0.x:
   - OPTIONAL Ubuntu noble (24.04 LTS)
 15.0.x:
