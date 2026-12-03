@@ -1,6 +1,18 @@
 CMake versions [regina needs 3.12, -DPython_EXECUTABLE needs 3.16]
 
+4.3.4:
+  - Ubuntu stonking (26.10)
+4.3.0:
+  - Fedora 45
+  - Fedora 44
+4.2.3:
+  - Ubuntu resolute (26.04 LTS)
+3.31.7:
+  - openSUSE 16.1
+  - openSUSE 16.0
 3.31.6:
+  - Debian trixie
+  - Fedora 43
   - Fedora 42
 3.28.3:
   - openSUSE Leap 15.6
