@@ -118,14 +118,18 @@ close(DOCKERFILE);
 
 my $tag = ($dist eq 'arch' ? "$imagetype/$dist" : "$imagetype/$dist:$relarch");
 
-# On a couple of older RPM-based distros, dnf/zypper fail with curl timeouts
-# on my ARM-based VMs.  When manually running the relevant base docker images,
-# nothing goes wrong.  It would be nice to properly diagnose these errors, but
-# they are perhaps very specific cases that will become irrelevant soon once the
-# relevant distros pass end-of-life.  So for now we just use the host networking
-# in these cases (which does work).
-my $networkPatch = (($release eq '44' or $release eq '43' or $release eq '16.0')
-    and $usearch eq 'aarch64');
+# There have been times in the past where, on some older RPM-based arm64 VMs,
+# dnf/zypper failed with curl timeouts.  At the time of writing (Dec 2026)
+# the timeout reliably appears for older releases (43, 44, 16.0) and reliably
+# does _not_ appear for newer releases (45, 16.1).  Perhaps the issue is that
+# for older releases we are being pushed to a slower mirror?  I don't know.
+#
+# In the meantime: adjust the line below for the cases where it is necessary
+# to make the VM use the host networking and not its own, which fixes the
+# problem (but which is not ideal).
+#
+my $networkPatch = $usearch eq 'aarch64' and
+    ($release eq '44' or $release eq '43' or $release eq '16.0');
 
 if ($networkPatch) {
     print("Building $tag using host network...\n\n");
