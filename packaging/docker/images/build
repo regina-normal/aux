@@ -128,8 +128,8 @@ my $tag = ($dist eq 'arch' ? "$imagetype/$dist" : "$imagetype/$dist:$relarch");
 # to make the VM use the host networking and not its own, which fixes the
 # problem (but which is not ideal).
 #
-my $networkPatch = $usearch eq 'aarch64' and
-    ($release eq '44' or $release eq '43' or $release eq '16.0');
+my $networkPatch = ($usearch eq 'aarch64' and
+    ($release eq '44' or $release eq '43' or $release eq '16.0'));
 
 if ($networkPatch) {
     print("Building $tag using host network...\n\n");
