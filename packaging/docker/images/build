@@ -947,8 +947,17 @@ sub regina {
         $needXML and $pkgs .= ' libxml2-dev zlib1g-dev';
         $needXSLT and $pkgs .= ' xsltproc';
         $needLZMA and $pkgs .= ' liblzma-dev';
-        $needKVStore and $pkgs .= ' libtokyocabinet-dev';
-        $needKVStore and $pkgs .= (debianUbuntuCmp('bookworm', 'lunar') < 0 ? ' pkg-config' : ' pkgconf');
+        if ($needKVStore) {
+            # The starting point for using tkrzw must be in the range
+            # [bookworm, forky] and [jammy, tenacious].
+            if (reginaVersionCmp($regver, '8.0') >= 0 and
+                    debianUbuntuCmp('trixie', 'resolute') >= 0) {
+                $pkgs .= ' libtkrzw-dev';
+            } else {
+                $pkgs .= ' libtokyocabinet-dev';
+            }
+            $pkgs .= (debianUbuntuCmp('bookworm', 'lunar') < 0 ? ' pkg-config' : ' pkgconf');
+        }
         # For the cppunit package name, the threshold of hoary below might need
         # to be earlier; this has not been tested.  This is also harmless,
         # since breezy still had a transitional cppunit package.
