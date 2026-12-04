@@ -48,7 +48,8 @@ my %ubuntuVersion = (
     'hirsute' => '21.04', 'impish' => '21.10', 'jammy' => '22.04',
     'kinetic' => '22.10', 'lunar' => '23.04', 'mantic' => '23.10',
     'noble' => '24.04', 'oracular' => '24.10', 'plucky' => '25.04',
-    'questing' => '25.10', 'resolute' => '26.04', 'stonking' => '26.10' );
+    'questing' => '25.10', 'resolute' => '26.04', 'stonking' => '26.10',
+    'tenacious' => '27.04' );
 
 my @alldists = qw(debian ubuntu fedora opensuse arch);
 my $dist;
@@ -952,7 +953,10 @@ sub regina {
         # to be earlier; this has not been tested.  This is also harmless,
         # since breezy still had a transitional cppunit package.
         $needCppUnit and $pkgs .= (debianUbuntuCmp('woody', 'hoary') > 0 ? ' libcppunit-dev' : ' cppunit');
-        $needGraphvizLibs and $pkgs .= ' libgraphviz-dev';
+        if ($needGraphvizLibs) {
+            $pkgs .= ' libgraphviz-dev';
+            debianUbuntuCmp('forky', 'resolute') >= 0 and $pkgs .= ' libgvplugin-neato-layout-dev';
+        }
         $needJansson and $pkgs .= ' libjansson-dev';
         $needPopt and $pkgs .= ' libpopt-dev';
         $needSourceHighlight and $pkgs .= ' libsource-highlight-dev';
