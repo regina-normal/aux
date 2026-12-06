@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generator: Adobe Illustrator 24.3.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+
+<svg
+   version="1.1"
+   id="Layer_1"
+   x="0px"
+   y="0px"
+   viewBox="0 0 640 640"
+   style="enable-background:new 0 0 640 640;"
+   xml:space="preserve"
+   sodipodi:docname="expand-arrows.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs6">
+	
+	
+
+		
+		
+	
+		
+		
+	</defs><sodipodi:namedview
+   id="namedview6"
+   pagecolor="#ffffff"
+   bordercolor="#000000"
+   borderopacity="0.25"
+   inkscape:showpageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="true"
+   inkscape:zoom="0.58289461"
+   inkscape:cx="225.59824"
+   inkscape:cy="387.72017"
+   inkscape:window-width="1266"
+   inkscape:window-height="903"
+   inkscape:window-x="0"
+   inkscape:window-y="45"
+   inkscape:window-maximized="0"
+   inkscape:current-layer="Layer_1"><inkscape:grid
+     id="grid6"
+     units="px"
+     originx="0"
+     originy="0"
+     spacingx="1"
+     spacingy="1"
+     empcolor="#0099e5"
+     empopacity="0.30196078"
+     color="#0099e5"
+     opacity="0.14902"
+     empspacing="5"
+     enabled="true"
+     visible="true" /></sodipodi:namedview>
+<style
+   type="text/css"
+   id="style1">
+	.st0{fill:url(#SVGID_1_);}
+	.st1{fill:#603813;}
+	.st2{fill:none;stroke:#603813;stroke-width:24;stroke-linecap:round;stroke-miterlimit:10;}
+	.st3{fill:none;stroke:#603813;stroke-width:24;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+</style>
+
+<polyline
+   class="st3"
+   points="248,133.5 320,205.5 392,133.5   "
+   id="polyline3"
+   transform="rotate(-135,420.77765,78.524603)"
+   style="stroke-width:32;stroke-dasharray:none" /><line
+   class="st2"
+   x1="67.185196"
+   y1="572.81482"
+   x2="212.8148"
+   y2="427.18518"
+   id="line4"
+   style="stroke-width:32;stroke-dasharray:none" /><line
+   class="st2"
+   x1="427.18518"
+   y1="212.8148"
+   x2="572.81482"
+   y2="67.185196"
+   id="line4-6"
+   style="fill:none;stroke:#603813;stroke-width:32;stroke-linecap:round;stroke-miterlimit:10;stroke-dasharray:none" /><polyline
+   class="st3"
+   points="248,506.5 320,434.5 392,506.5   "
+   id="polyline4"
+   transform="rotate(-135,220.51167,562.00945)"
+   style="stroke-width:32;stroke-dasharray:none" />
+</svg>

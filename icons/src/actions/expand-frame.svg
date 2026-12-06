@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generator: Adobe Illustrator 24.3.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+
+<svg
+   version="1.1"
+   id="Layer_1"
+   x="0px"
+   y="0px"
+   viewBox="0 0 640 640"
+   style="enable-background:new 0 0 640 640;"
+   xml:space="preserve"
+   sodipodi:docname="expand-frame.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs6">
+	
+	
+
+		
+		
+	
+		
+		
+	</defs><sodipodi:namedview
+   id="namedview6"
+   pagecolor="#ffffff"
+   bordercolor="#000000"
+   borderopacity="0.25"
+   inkscape:showpageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="true"
+   inkscape:zoom="0.58289461"
+   inkscape:cx="226.45603"
+   inkscape:cy="387.72018"
+   inkscape:window-width="1266"
+   inkscape:window-height="903"
+   inkscape:window-x="0"
+   inkscape:window-y="45"
+   inkscape:window-maximized="0"
+   inkscape:current-layer="Layer_1"><inkscape:grid
+     id="grid6"
+     units="px"
+     originx="0"
+     originy="0"
+     spacingx="1"
+     spacingy="1"
+     empcolor="#0099e5"
+     empopacity="0.30196078"
+     color="#0099e5"
+     opacity="0.14902"
+     empspacing="5"
+     enabled="true"
+     visible="true" /></sodipodi:namedview>
+<style
+   type="text/css"
+   id="style1">
+	.st0{fill:url(#SVGID_1_);}
+	.st1{fill:#603813;}
+	.st2{fill:none;stroke:#603813;stroke-width:24;stroke-linecap:round;stroke-miterlimit:10;}
+	.st3{fill:none;stroke:#603813;stroke-width:24;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+</style>
+
+
+<path
+   style="fill:none;stroke-width:36;stroke-linejoin:round;stroke-dasharray:none;stroke:#603813;stroke-opacity:1;stroke-linecap:round"
+   d="M 60,200 V 60 h 140"
+   id="path6"
+   sodipodi:nodetypes="ccc" /><path
+   style="fill:none;stroke:#603813;stroke-width:36;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+   d="M 60,440 V 580 H 200"
+   id="path6-7"
+   sodipodi:nodetypes="ccc" /><path
+   style="fill:none;stroke:#603813;stroke-width:36;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+   d="M 580,440 V 580 H 440"
+   id="path6-7-4"
+   sodipodi:nodetypes="ccc" /><path
+   style="fill:none;stroke:#603813;stroke-width:36;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+   d="M 580,200 V 60 H 440"
+   id="path6-7-7"
+   sodipodi:nodetypes="ccc" /></svg>
