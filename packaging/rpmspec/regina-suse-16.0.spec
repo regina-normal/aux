@@ -1,6 +1,6 @@
 Name: regina-normal
 Summary: Mathematical software for low-dimensional topology
-Version: 7.4.1
+Version: 8.0
 Release: lp160.1
 License: GPL
 # I wish there were a more sane group (like Applications/Mathematics).
@@ -32,6 +32,7 @@ BuildRequires: qt6-base-devel
 BuildRequires: qt6-svg-devel
 BuildRequires: sed
 BuildRequires: shared-mime-info
+BuildRequires: xz-devel
 BuildRequires: zlib-devel
 
 Prereq: /sbin/ldconfig
@@ -114,6 +115,9 @@ rm -rf "$RPM_BUILD_ROOT"
 %{_prefix}/lib/python3.13/site-packages/regina/
 
 %changelog
+* Thu Nov 27 2025 Ben Burton <bab@debian.org> 8.0
+- New upstream release.
+
 * Thu Nov 27 2025 Ben Burton <bab@debian.org> 7.4.1
 - New upstream release.
 - Python and gcc versions are now back to the openSUSE defaults,

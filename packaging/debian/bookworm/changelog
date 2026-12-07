@@ -1,6 +1,27 @@
-regina-normal (7.4.1-1~bpo12+1~regina1) bookworm; urgency=low
+regina-normal (8.0-1~bpo12+1~regina1) bookworm; urgency=low
 
   * New upstream release, packaged for bookworm.
+
+ -- Ben Burton <bab@debian.org>  Thu, 27 Nov 2025 07:20:24 +1000
+
+regina-normal (7.4.1-1.2) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Build-Depends: libqt6svg6-dev -> qt6-svg-dev (Closes: #1141118)
+
+ -- Adrian Bunk <bunk@debian.org>  Tue, 07 Jul 2026 18:34:27 +0300
+
+regina-normal (7.4.1-1.1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Build-Depends: libgvplugin-neato-layout-dev,
+    thanks to László Böszörményi. (Closes: #1121664)
+
+ -- Adrian Bunk <bunk@debian.org>  Sun, 14 Dec 2025 13:04:46 +0200
+
+regina-normal (7.4.1-1) unstable; urgency=low
+
+  * New upstream release.
 
  -- Ben Burton <bab@debian.org>  Thu, 27 Nov 2025 07:20:24 +1000
 

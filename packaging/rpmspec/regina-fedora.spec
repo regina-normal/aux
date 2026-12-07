@@ -1,6 +1,6 @@
 Name: regina-normal
 Summary: Mathematical software for low-dimensional topology
-Version: 7.4.1
+Version: 8.0
 Release: 1%{?dist}
 License: GPL
 # I wish there were a more sane group (like Applications/Mathematics).
@@ -31,6 +31,7 @@ BuildRequires: qt6-qtbase-devel
 BuildRequires: qt6-qtsvg-devel
 BuildRequires: shared-mime-info
 BuildRequires: tokyocabinet-devel
+BuildRequires: xz-devel
 BuildRequires: zlib-devel
 
 %patchlist
@@ -122,6 +123,9 @@ rm -rf "$RPM_BUILD_ROOT"
 %{_libdir}/libregina-engine.so
 %{_libdir}/libregina-engine.so.%{version}
 %{_libexecdir}/regina/
+%if 0%{?fedora} >= 45
+%{_prefix}/lib/python3.15/site-packages/regina/
+%else
 %if 0%{?fedora} >= 43
 %{_prefix}/lib/python3.14/site-packages/regina/
 %else
@@ -147,9 +151,13 @@ rm -rf "$RPM_BUILD_ROOT"
 %endif
 %endif
 %endif
+%endif
 %{_mandir}/*/*
 
 %changelog
+* Thu Nov 27 2025 Ben Burton <bab@debian.org> 8.0
+- New upstream release.
+
 * Thu Nov 27 2025 Ben Burton <bab@debian.org> 7.4.1
 - New upstream release.
 

@@ -26,6 +26,10 @@ Test-Command: debian/tests/utils-test sigcensus
 Features: test-name=utils-sigcensus
 Depends: @, bsdextrautils
 
+Test-Command: debian/tests/utils-test sigconvert
+Features: test-name=utils-sigconvert
+Depends: @, bsdextrautils
+
 Test-Command: debian/tests/utils-test tricensus
 Features: test-name=utils-tricensus
 Depends: @, bsdextrautils
@@ -38,22 +42,22 @@ Test-Command: debian/tests/python-test alltypes
 Features: test-name=python-alltypes
 
 Test-Command: debian/tests/python-test alltypes-exc
-Features: test-name=python-alltypes
+Features: test-name=python-alltypes-exc
 
 Test-Command: debian/tests/python-test alltypes-noexc
-Features: test-name=python-alltypes
+Features: test-name=python-alltypes-noexc
 
 Test-Command: debian/tests/python-test angles
 Features: test-name=python-angles
 
 Test-Command: debian/tests/python-test arrow
-Features: test-name=python-angles
+Features: test-name=python-arrow
 
 Test-Command: debian/tests/python-test base64
-Features: test-name=python-bool
+Features: test-name=python-base64
 
 Test-Command: debian/tests/python-test binom
-Features: test-name=python-bool
+Features: test-name=python-binom
 
 Test-Command: debian/tests/python-test bool
 Features: test-name=python-bool
@@ -71,16 +75,13 @@ Test-Command: debian/tests/python-test clone
 Features: test-name=python-clone
 
 Test-Command: debian/tests/python-test comparison
-Features: test-name=python-clone
+Features: test-name=python-comparison
 
 Test-Command: debian/tests/python-test construction
-Features: test-name=python-clone
+Features: test-name=python-construction
 
 Test-Command: debian/tests/python-test constructors
 Features: test-name=python-constructors
-
-Test-Command: debian/tests/python-test discs
-Features: test-name=python-discs
 
 Test-Command: debian/tests/python-test docstrings
 Features: test-name=python-docstrings
@@ -110,19 +111,19 @@ Test-Command: debian/tests/python-test file python/testsuite
 Features: test-name=python-file
 
 Test-Command: debian/tests/python-test flags
-Features: test-name=python-flype
+Features: test-name=python-flags
 
 Test-Command: debian/tests/python-test flype
 Features: test-name=python-flype
-
-Test-Command: debian/tests/python-test generic
-Features: test-name=python-generic
 
 Test-Command: debian/tests/python-test groups
 Features: test-name=python-groups
 
 Test-Command: debian/tests/python-test hash
 Features: test-name=python-hash
+
+Test-Command: debian/tests/python-test hidim
+Features: test-name=python-hidim
 
 Test-Command: debian/tests/python-test hypersurfaces
 Features: test-name=python-hypersurfaces
@@ -139,20 +140,26 @@ Features: test-name=python-index
 Test-Command: debian/tests/python-test integer
 Features: test-name=python-integer
 
+Test-Command: debian/tests/python-test interval
+Features: test-name=python-interval
+
 Test-Command: debian/tests/python-test iterators
 Features: test-name=python-iterators
 
+Test-Command: debian/tests/python-test laurent
+Features: test-name=python-laurent
+
 Test-Command: debian/tests/python-test listener
 Features: test-name=python-listener
-
-Test-Command: debian/tests/python-test listview
-Features: test-name=python-listview
 
 Test-Command: debian/tests/python-test lookup
 Features: test-name=python-lookup
 
 Test-Command: debian/tests/python-test lst
 Features: test-name=python-lst
+
+Test-Command: debian/tests/python-test matrix
+Features: test-name=python-matrix
 
 Test-Command: debian/tests/python-test memory1 python/testsuite
 Features: test-name=python-memory1
@@ -184,6 +191,9 @@ Features: test-name=python-plantri
 Test-Command: debian/tests/python-test presentations
 Features: test-name=python-presentations
 
+Test-Command: debian/tests/python-test readsiglist python/testsuite
+Features: test-name=python-readsiglist
+
 Test-Command: debian/tests/python-test refs
 Features: test-name=python-refs
 
@@ -198,6 +208,9 @@ Features: test-name=python-safeheldtype_packet
 
 Test-Command: debian/tests/python-test sets
 Features: test-name=python-sets
+
+Test-Command: debian/tests/python-test signatures
+Features: test-name=python-signatures
 
 Test-Command: debian/tests/python-test skeleton
 Features: test-name=python-skeleton
@@ -214,8 +227,8 @@ Features: test-name=python-sort
 Test-Command: debian/tests/python-test special
 Features: test-name=python-special
 
-Test-Command: debian/tests/python-test standardtri
-Features: test-name=python-standardtri
+Test-Command: debian/tests/python-test standardsubcomplex
+Features: test-name=python-standardsubcomplex
 
 Test-Command: debian/tests/python-test surfaces
 Features: test-name=python-surfaces
@@ -237,4 +250,7 @@ Features: test-name=python-trigeneral
 
 Test-Command: debian/tests/python-test utf8
 Features: test-name=python-utf8
+
+Test-Command: debian/tests/python-test view
+Features: test-name=python-view
 

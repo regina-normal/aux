@@ -11,12 +11,13 @@ Build-Depends:
     doxygen (>= 1.8.17),
     libgmp-dev (>= 4.1.4-10),
     libgraphviz-dev,
-    libqt6svg6-dev,
+    liblzma-dev,
     libtokyocabinet-dev,
     libxml2-dev,
     pkgconf,
     python3-dev,
     qt6-base-dev,
+    qt6-svg-dev,
     shared-mime-info,
     xsltproc,
     zlib1g-dev,
@@ -33,7 +34,7 @@ Depends:
     ${perl:Depends},
     ${python3:Depends},
     ${misc:Depends}
-Recommends: regina-normal-doc (>= 7.4-0), evince | pdf-viewer
+Recommends: regina-normal-doc (>= 8.0-0), evince | pdf-viewer
 Suggests: regina-normal-dev, gap
 Description: mathematical software for low-dimensional topology
  Regina is a software package for 3-manifold and 4-manifold topologists,
@@ -85,7 +86,7 @@ Multi-Arch: foreign
 Section: doc
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${misc:Depends}
-Recommends: iceweasel | www-browser
+Recommends: firefox | www-browser
 Suggests: regina-normal, regina-normal-dev
 Breaks: regina-normal (<< 4.6-2)
 Replaces: regina-normal (<< 4.6-2)
