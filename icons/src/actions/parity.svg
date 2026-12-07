@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generator: Adobe Illustrator 24.3.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+
+<svg
+   version="1.1"
+   id="Layer_1"
+   x="0px"
+   y="0px"
+   viewBox="0 0 640 640"
+   enable-background="new 0 0 640 640"
+   xml:space="preserve"
+   sodipodi:docname="parity.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs4" /><sodipodi:namedview
+   id="namedview4"
+   pagecolor="#ffffff"
+   bordercolor="#000000"
+   borderopacity="0.25"
+   inkscape:showpageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   inkscape:zoom="0.66590951"
+   inkscape:cx="284.5732"
+   inkscape:cy="350.64824"
+   inkscape:window-width="1624"
+   inkscape:window-height="954"
+   inkscape:window-x="0"
+   inkscape:window-y="45"
+   inkscape:window-maximized="0"
+   inkscape:current-layer="Layer_1"
+   showgrid="true"><inkscape:grid
+     id="grid1"
+     units="px"
+     originx="0"
+     originy="0"
+     spacingx="1"
+     spacingy="1"
+     empcolor="#0099e5"
+     empopacity="0.30196078"
+     color="#0099e5"
+     opacity="0.14901961"
+     empspacing="5"
+     enabled="true"
+     visible="true" /></sodipodi:namedview>
+
+
+
+
+<path
+   style="fill:none;stroke:#636592;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+   d="M 80,580 C 80,580 218.53657,386.99242 312.01364,293.51535 412.01364,193.51535 580,60 580,60"
+   id="path5"
+   sodipodi:nodetypes="csc" /><path
+   style="fill:none;stroke:#636592;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+   d="m 60,280 c 0,0 100,40 180,120 80,80 120,160 120,160"
+   id="path10"
+   sodipodi:nodetypes="csc" /><path
+   style="fill:none;stroke:#636592;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+   d="m 260,60 c 0,0 80,120 140,180 50.11099,50.11099 160,140 160,140"
+   id="path11"
+   sodipodi:nodetypes="csc" /><circle
+   style="fill:#c8b7b7;stroke:#483737;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+   id="path12"
+   cx="233.51535"
+   cy="386.00681"
+   r="60" /><circle
+   style="fill:#483737;stroke:#483737;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+   id="path12-6"
+   cx="384.5051"
+   cy="226.00682"
+   r="60" /></svg>
