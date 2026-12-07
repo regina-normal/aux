@@ -265,9 +265,9 @@ sub find_dlls {
     my $dll_cases = {};
     my $ignored = {};
 
-    my @executables = glob("$installtree/bin/*.exe");
+    my @executables = glob("\"$installtree/bin/*.exe\"");
     foreach (@executables) {
-        my $exe_name = `basename $_`;
+        my $exe_name = `basename "$_"`;
         chomp $exe_name;
 
         # print "Analysing $exe_name...\n";
@@ -370,7 +370,7 @@ sub copydlls {
 }
 
 sub cleandlls {
-    my @dlls = glob("$installtree/bin/*.dll");
+    my @dlls = glob("\"$installtree/bin/*.dll\"");
     my @burn = ();
     foreach (@dlls) {
         my $dll_name = `basename $_`;
@@ -424,8 +424,8 @@ sub copypython {
 }
 
 sub cleanpython {
-    my @zips = glob("$installtree/lib/regina/python/python*.zip");
-    my @dlls = glob("$installtree/lib/regina/python/*-cpython-*.dll");
+    my @zips = glob("\"$installtree/lib/regina/python/python*.zip\"");
+    my @dlls = glob("\"$installtree/lib/regina/python/*-cpython-*.dll\"");
 
     my @burn = @zips;
     push @burn, @dlls;
