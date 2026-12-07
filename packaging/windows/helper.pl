@@ -64,12 +64,6 @@ if ($arch eq 'x86_64') {
     $programfiles = 'ProgramFiles64Folder';
     # Assume for now that we are cross-compiling from a 64-bit machine.
     $wixarch = 'x64';
-} elsif ($arch eq 'i686') {
-    $archbits = 32;
-    $msys = 'c:\msys64';
-    $mingw = '/mingw32';
-    $programfiles = 'ProgramFilesFolder';
-    $wixarch = 'x86';
 } elsif ($arch eq 'aarch64') {
     $archbits = 64;
     $msys = 'c:\msys64';

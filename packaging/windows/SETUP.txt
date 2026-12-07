@@ -26,7 +26,7 @@ Install basic utilities from MSYS2:
 
 Install build dependencies from mingw-w64:
 
-  (PLATFORM should be x86_64, i686, or clang-aarch64)
+  (PLATFORM should be x86_64 or clang-aarch64)
 
   pacman -S make libxslt texinfo
   pacman -S mingw-w64-PLATFORM-toolchain
