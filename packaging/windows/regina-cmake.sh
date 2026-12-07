@@ -16,7 +16,7 @@ arch="$MSYSTEM_CARCH"
 
 if [ "$arch" = x86_64 ]; then
   msys=/c/msys64
-  mingw=/mingw64
+  mingw=/ucrt64
 elif [ "$arch" = aarch64 ]; then
   msys=/c/msys64
   mingw=/clangarm64

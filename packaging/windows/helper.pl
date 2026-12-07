@@ -60,7 +60,7 @@ chomp $arch;
 if ($arch eq 'x86_64') {
     $archbits = 64;
     $msys = 'c:\msys64';
-    $mingw = '/mingw64';
+    $mingw = '/ucrt64';
     $programfiles = 'ProgramFiles64Folder';
     # Assume for now that we are cross-compiling from a 64-bit machine.
     $wixarch = 'x64';
