@@ -4,7 +4,7 @@ DEPENDENCIES
 
 Install MSYS2:
 
-  Download the {64,32}-bit installer from https://msys2.github.io/
+  Download the 64-bit installer from https://msys2.github.io/
   Follow instructions on that page to update the core packages
 
   General notes for how to use the package manager:

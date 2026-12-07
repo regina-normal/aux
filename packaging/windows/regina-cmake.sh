@@ -17,9 +17,6 @@ arch="$MSYSTEM_CARCH"
 if [ "$arch" = x86_64 ]; then
   msys=/c/msys64
   mingw=/mingw64
-elif [ "$arch" = i686 ]; then
-  msys=/c/msys32
-  mingw=/mingw32
 elif [ "$arch" = aarch64 ]; then
   msys=/c/msys64
   mingw=/clangarm64
@@ -33,8 +30,6 @@ if [ -x "$mingw/bin/qmake" ]; then
   echo "Using Qt via MSYS2"
 elif [ "$arch" = x86_64 ]; then
   qtdir="/c/Qt/$qtver/mingw_64"
-elif [ "$arch" = i686 ]; then
-  qtdir="/c/Qt/$qtver/mingw_32"
 elif [ "$arch" = aarch64 ]; then
   # TODO: Not sure what this should be, I haven't actually installed it.
   qtdir="/c/Qt/$qtver/arm64"
