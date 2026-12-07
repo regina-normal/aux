@@ -155,7 +155,7 @@ rm -rf "$RPM_BUILD_ROOT"
 %{_mandir}/*/*
 
 %changelog
-* Thu Nov 27 2025 Ben Burton <bab@debian.org> 8.0
+* Mon Dec 21 2026 Ben Burton <bab@debian.org> 8.0
 - New upstream release.
 
 * Thu Nov 27 2025 Ben Burton <bab@debian.org> 7.4.1

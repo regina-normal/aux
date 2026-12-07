@@ -2,7 +2,7 @@ regina-normal (8.0-1~bpo13+1~regina1) trixie; urgency=low
 
   * New upstream release, packaged for trixie.
 
- -- Ben Burton <bab@debian.org>  Thu, 27 Nov 2025 07:20:24 +1000
+ -- Ben Burton <bab@debian.org>  Mon, 21 Dec 2026 23:06:39 +1000
 
 regina-normal (7.4.1-1.2) unstable; urgency=medium
 
