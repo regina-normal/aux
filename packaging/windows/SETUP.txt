@@ -37,14 +37,7 @@ Install build dependencies from mingw-w64:
   pacman -S mingw-w64-PLATFORM-lmdb
   pacman -S mingw-w64-PLATFORM-ntldd-git
   pacman -S mingw-w64-PLATFORM-python
-
-Install Qt, either:
-  .. via mingw-w64:
-      - pacman -S mingw-w64-PLATFORM-qt6-{base,svg}
-      - this option is NOT YET WORKING with regina's packaging scripts
-  .. via qt.io:
-      - the online installer may require the VC++ redistributable:
-        https://www.microsoft.com/en-gb/download/details.aspx?id=48145
+  pacman -S mingw-w64-PLATFORM-qt6-{base,svg}
 
 Install WiX:
 

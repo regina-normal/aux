@@ -272,7 +272,7 @@ sub find_dlls {
             chomp;
             /\.drv => /i and next;
 
-            # ntdll spits out a *lot* of windows internal not-found dlls.
+            # ntldd spits out a *lot* of windows internal not-found dlls.
             # We will optimistically assume that everything that *should*
             # be found *can* be found, and any missing DLLs should become
             # apparent at runtime anyway.
@@ -342,7 +342,7 @@ sub copydlls {
         copy $src, $dest or die;
     }
 
-    my $pluginDir = "$installtree/bin/plugins";
+    my $pluginDir = "$installtree/bin";
     if (! -d "$pluginDir") {
         make_path "$pluginDir" or die;
     }
@@ -378,7 +378,7 @@ sub cleandlls {
     }
     unlink @burn;
 
-    my $pluginDir = "$installtree/bin/plugins";
+    my $pluginDir = "$installtree/bin";
     if (-e "$pluginDir") {
         print "Purging plugins: $pluginDir";
         remove_tree($pluginDir, { safe => 1}) or die;

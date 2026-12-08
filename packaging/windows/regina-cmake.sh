@@ -25,16 +25,6 @@ else
   exit 1
 fi
 
-qtver=6.12.1
-if [ -x "$mingw/bin/qmake" ]; then
-  echo "Using Qt via MSYS2"
-elif [ "$arch" = x86_64 ]; then
-  qtdir="/c/Qt/$qtver/mingw_64"
-elif [ "$arch" = aarch64 ]; then
-  # TODO: Not sure what this should be, I haven't actually installed it.
-  qtdir="/c/Qt/$qtver/arm64"
-fi
-
 if [ -n "$USER" ]; then
   export PREFIX="/home/$USER/software-$arch"
 elif [ -n "$USERNAME" ]; then
@@ -49,20 +39,10 @@ else
   export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:$PREFIX/lib/pkgconfig:$gvdir/lib/pkgconfig"
 fi
 
-if [ -n "$qtdir" ]; then
-  cmake -G 'MSYS Makefiles' -DPACKAGING_MODE=1 \
-    -DREGINA_KVSTORE=lmdb \
-    -DCMAKE_PREFIX_PATH="$qtdir" \
-    -DCMAKE_INSTALL_PREFIX="$PREFIX" \
-    -DPython_EXECUTABLE="$mingw/bin/python.exe" \
-    -DPYTHON_CORE_IN_ZIP=1 \
-    "$@" ..
-else
-  cmake -G 'MSYS Makefiles' -DPACKAGING_MODE=1 \
-    -DREGINA_KVSTORE=lmdb \
-    -DCMAKE_INSTALL_PREFIX="$PREFIX" \
-    -DPython_EXECUTABLE="$mingw/bin/python.exe" \
-    -DPYTHON_CORE_IN_ZIP=1 \
-    "$@" ..
-fi
+cmake -G 'MSYS Makefiles' -DPACKAGING_MODE=1 \
+  -DREGINA_KVSTORE=lmdb \
+  -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+  -DPython_EXECUTABLE="$mingw/bin/python.exe" \
+  -DPYTHON_CORE_IN_ZIP=1 \
+  "$@" ..
 
