@@ -77,7 +77,7 @@ cmake \
 # run out of space.  Honestly, 2GB should be enough for a package build...
 /usr/bin/strip "`pwd`/python/regina/engine.so"
 
-LD_LIBRARY_PATH="`pwd`/engine:$LD_LIBRARY_PATH" make %{?_smp_mflags} VERBOSE=1 test ARGS=-V
+LD_LIBRARY_PATH="`pwd`/engine:$LD_LIBRARY_PATH" make VERBOSE=1 test ARGS="%{?_smp_mflags}"
 
 %install
 pushd build

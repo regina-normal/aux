@@ -75,7 +75,7 @@ cmake -DDISABLE_RPATH=1 -DCMAKE_INSTALL_PREFIX=/usr \
 popd
 
 make %{?_smp_mflags} -C %{_target_platform}
-make %{?_smp_mflags} -C %{_target_platform} test ARGS=-V
+make -C %{_target_platform} test ARGS="%{?_smp_mflags}"
 
 %install
 rm -rf "$RPM_BUILD_ROOT"
