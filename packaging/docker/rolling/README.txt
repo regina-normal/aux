@@ -5,10 +5,10 @@ DEBIAN SID
 ----------
 
 To build the first image (only needs to be done once):
-  - docker build -t rolling/debian:sid -f debian-sid-init.Dockerfile .
+  - docker build --progress=plain -t rolling/debian:sid -f debian-sid-init.Dockerfile .
 
 To update the existing image (should be done periodically):
-  - docker build --no-cache -t rolling/debian:sid -f debian-sid-update.Dockerfile .
+  - docker build --progress=plain --no-cache -t rolling/debian:sid -f debian-sid-update.Dockerfile .
 
 Each update builds on the previous update, so these should not be done
 very frequently (otherwise the docker image history will become enormous).
@@ -24,7 +24,7 @@ To build an initial snapshot/arch image (only needs to be done once):
   - follow the manual instructions in arch-setup.txt.
 
 To convert the snapshot into an up-to-date image (should be done periodically):
-  - docker build --no-cache -t rolling/arch -f arch.Dockerfile .
+  - docker build --progress=plain --no-cache -t rolling/arch -f arch.Dockerfile .
 
 Here the updates always build directly from snapshot, so they can be done as
 often as you like.  From time to time it is probably worth deleting everything
@@ -48,6 +48,6 @@ To create the initial snapshot, run as root from the directory ../bare/ :
   - ./mkimage.sh -t snapshot/DIST:VERSION debootstrap --arch=amd64 VERSION
 
 To create the subsequent up-to-date image, run from this directory as user bab:
-  - docker build --no-cache -t rolling/DIST:VERSION -f DIST-VERSION.Dockerfile .
+  - docker build --progress=plain --no-cache -t rolling/DIST:VERSION -f DIST-VERSION.Dockerfile .
 
 Currently (DIST, VERSION) must be (debian, forky).
