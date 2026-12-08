@@ -952,7 +952,7 @@ sub regina {
             # [bookworm, forky] and [jammy, tenacious].
             if (reginaVersionCmp($regver, '8.0') >= 0 and
                     debianUbuntuCmp('trixie', 'resolute') >= 0) {
-                $pkgs .= ' libtkrzw-dev';
+                $pkgs .= ' libtkrzw-dev liblz4-dev libzstd-dev';
             } else {
                 $pkgs .= ' libtokyocabinet-dev';
             }
