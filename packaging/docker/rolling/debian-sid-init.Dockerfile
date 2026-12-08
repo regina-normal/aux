@@ -1,4 +1,4 @@
-FROM bare/debian:bookworm
+FROM bare/debian:trixie
 
 ADD apt-sources/sid /etc/apt/sources.list
 RUN apt-get update

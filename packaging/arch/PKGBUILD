@@ -18,7 +18,6 @@ license=('GPL-2.0-or-later')
 depends=(gmp
          graphviz
          hicolor-icon-theme
-         liblzma
          libxml2
          lmdb
          perl
@@ -26,6 +25,7 @@ depends=(gmp
          qt6-base
          qt6-svg
          shared-mime-info
+         xz
          zlib)
 makedepends=(cmake
              doxygen
