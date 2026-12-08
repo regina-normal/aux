@@ -51,7 +51,7 @@ build() {
 
 check() {
     cd "$srcdir/regina-$pkgver/build"
-    make test ARGS=-V
+    make test
 }
 
 package() {
