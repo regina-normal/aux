@@ -38,18 +38,18 @@ Install build dependencies from mingw-w64:
   pacman -S mingw-w64-PLATFORM-ntldd-git
   pacman -S mingw-w64-PLATFORM-python
 
-Install build dependencies with standalone installers:
+Install Qt, either:
+  .. via mingw-w64:
+      - pacman -S mingw-w64-PLATFORM-qt6-{base,svg}
+      - this option is NOT YET WORKING with regina's packaging scripts
+  .. via qt.io:
+      - the online installer may require the VC++ redistributable:
+        https://www.microsoft.com/en-gb/download/details.aspx?id=48145
 
-  Qt (from qt.io) - the online installer may require the VC++ redistributable:
-      https://www.microsoft.com/en-gb/download/details.aspx?id=48145
-  WiX (from https://github.com/wixtoolset/wix/)
+Install WiX:
 
-To prepare WiX for use:
-
-  If WiX is not on the path, add aliases to ~/.bashrc;
-  note that the " (x86)" suffix is only needed for 64-bit windows:
-
-    alias wix='"/c/Program Files/WiX Toolset v6.0/bin/wix"'
+  - Download from https://github.com/wixtoolset/wix/
+  - Add to ~/.bashrc: alias wix='"/c/Program Files/WiX Toolset v6.0/bin/wix"'
 
 Ensure the following are UNINSTALLED:
 
@@ -129,6 +129,7 @@ Building packages locally:
 
   - pacman -S base-devel
   - run the msys2 shell (not ucrt64) and enter the directory with PKGBUILD
-  - MAKEFLAGS=-j2 MINGW_ARCH=ucrt64 makepkg-mingw -sCLf
+  - MAKEFLAGS=-j2 MINGW_ARCH=... makepkg-mingw -sCLf
+    (where MINGW_ARCH is either ucrt64 or clangarm64)
   - pacman -U foo.zst
 
