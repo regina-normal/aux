@@ -377,7 +377,7 @@ sub cleandlls {
     foreach (@pluginTypes) {
         my $pluginDir = "$installtree/bin/$_";
         if (-e "$pluginDir") {
-            print "Purging plugins: $pluginDir";
+            print "Purging plugins: $pluginDir\n";
             remove_tree($pluginDir, { safe => 1}) or die;
         }
     }
