@@ -620,11 +620,11 @@ sub mkmsi {
     # TODO: This step is slow and fragile.  Possibly check to see if this is
     # actually necessary (wix extension list -g).
     print "\nAdding WixToolset.UI.wixext to WiX extension cache...\n\n";
-    system "$wix/bin/wix.exe", 'extension', '-aceptEula', 'wix7',
+    system "$wix/bin/wix.exe", 'extension', '-acceptEula', 'wix7',
         'add', '-g', 'WixToolset.UI.wixext' and die;
 
     print "\nBuilding $arch installer for Regina $regina_version...\n\n";
-    system "$wix/bin/wix.exe", 'build', '-aceptEula', 'wix7',
+    system "$wix/bin/wix.exe", 'build', '-acceptEula', 'wix7',
         '-arch', $wixarch, '-o', $msi, '-ext', 'WixToolset.UI.wixext',
         $regina_wxs, 'WixUI_Regina.wxs' and die;
 
