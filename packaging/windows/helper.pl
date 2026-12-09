@@ -17,7 +17,8 @@ my $regina_build_suffix = 0;
 
 # Constants and commands:
 my $regina_wxs = 'Regina.wxs';
-my @plugins = ( "platforms/qwindows.dll", "styles/qmodernwindowsstyle.dll" );
+my @plugins = ( 'platforms/qwindows.dll', 'styles/qmodernwindowsstyle.dll' );
+my @pluginTypes = ( 'platforms', 'styles' );
 
 my %major_commands = (
     'dlls' => 'update DLLs/plugins/etc. in the install tree (cleandlls + copydlls + cleanpython + copypython)',
@@ -107,18 +108,13 @@ $pyzlibdir = "$mingw/lib/python$pyver/lib-dynload";
 $pyzlib = "zlib-cpython-$pyver_short.dll";
 if (! -e "$pyzlibdir/$pyzlib") {
     $pyzlib = "zlib.cp$pyver_short-mingw_$arch.pyd";
-    -e "$pyzlibdir/$pyzlib" or $pyzlib = "zlib.cp$pyver_short-mingw_${arch}_msvcrt_gnu.pyd";
+    -e "$pyzlibdir/$pyzlib" or $pyzlib = "zlib.cp$pyver_short-mingw_${arch}_ucrt_gnu.pyd";
     -e "$pyzlibdir/$pyzlib" or $pyzlib = "zlib.cp$pyver_short-mingw_${arch}_ucrt_llvm.pyd";
     -e "$pyzlibdir/$pyzlib" or die "ERROR: Could not find python zlib module";
 }
 
--d "$mingw/share/qt6" and $qt = "$mingw/share/qt6";
-foreach (glob('/c/Qt/*/mingw*')) {
-    /^(\/c\/Qt\/\d+\.\d+\.\d+\/mingw\d*_$archbits)\s*$/ or next;
-    $qt and die "ERROR: Multiple Qt installations detected";
-    $qt = $1;
-}
-(defined $qt and -d $qt) or die "ERROR: No Qt installation found";
+$qt = "$mingw/share/qt6";
+-d $qt or die "ERROR: No Qt installation found";
 
 foreach (glob('"/c/Program Files*/WiX Toolset v*"')) {
     /^(\/c\/Program Files.*\/WiX Toolset v[0-9.]+)\s*/ or next;
@@ -378,10 +374,12 @@ sub cleandlls {
     }
     unlink @burn;
 
-    my $pluginDir = "$installtree/bin";
-    if (-e "$pluginDir") {
-        print "Purging plugins: $pluginDir";
-        remove_tree($pluginDir, { safe => 1}) or die;
+    foreach (@pluginTypes) {
+        my $pluginDir = "$installtree/bin/$_";
+        if (-e "$pluginDir") {
+            print "Purging plugins: $pluginDir";
+            remove_tree($pluginDir, { safe => 1}) or die;
+        }
     }
 }
 
