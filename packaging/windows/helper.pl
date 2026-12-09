@@ -624,8 +624,9 @@ sub mkmsi {
         and die;
 
     print "\nBuilding $arch installer for Regina $regina_version...\n\n";
-    system "$wix/bin/wix.exe", 'build', '-arch', $wixarch, '-o', $msi,
-        '-ext', 'WixToolset.UI.wixext', $regina_wxs, 'WixUI_Regina.wxs' and die;
+    system "$wix/bin/wix.exe", 'build', '-aceptEula', 'wix7',
+        '-arch', $wixarch, '-o', $msi, '-ext', 'WixToolset.UI.wixext',
+        $regina_wxs, 'WixUI_Regina.wxs' and die;
 
     print "\n";
 

@@ -42,7 +42,7 @@ Install build dependencies from mingw-w64:
 Install WiX:
 
   - Download from https://github.com/wixtoolset/wix/
-  - Add to ~/.bashrc: alias wix='"/c/Program Files/WiX Toolset v6.0/bin/wix"'
+  - Add to ~/.bashrc: alias wix='"/c/Program Files/WiX Toolset v7.0/bin/wix"'
 
 Ensure the following are UNINSTALLED:
 
