@@ -31,7 +31,7 @@ makedepends=(cmake
              doxygen
              libxslt)
 source=("regina-$pkgver.tar.gz")
-sha256sums=('6b5c2812c5b96d4fc39b2f62a3a420d8b3c1a84a8b9f26fa30e01ccca39f453e')
+sha256sums=('d5709ca526f56c0310c5c83fab2047005a4dfaca70763cbf8c8c986f376612d9')
 
 build() {
     cd "$srcdir/regina-$pkgver"
