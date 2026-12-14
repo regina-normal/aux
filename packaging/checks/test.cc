@@ -19,7 +19,7 @@ int main() {
         if (feof(stdin) || ! res)
             break;
 
-        Triangulation<3> t = Triangulation<3>::fromIsoSig(input);
+        Triangulation<3> t = Triangulation<3>::fromSig(input);
         if (interesting(t)) {
             printf("%s\n", input);
             ++tot;

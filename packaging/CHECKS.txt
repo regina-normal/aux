@@ -13,9 +13,8 @@ Manual checks:
       - open introductory examples
       - PDF viewing
       - snappea calculations / census lookup / dual graphs
-      - GUI scripting and syntax highlighting
+      - GUI scripting, inc. syntax highlighting and tab completion
       - open data file from desktop / file manager
-      - tab completion in GUI
   - regina-python
       - check that computations work
       - tab completion
