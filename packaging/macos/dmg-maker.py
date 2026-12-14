@@ -141,7 +141,11 @@ def main():
     # Run the main script:
     print("Building the DMG...")
     dmg_format = 'UDZO' # 'UDRW' if you want to edit the .DS_Store
-    os.system('diskutil image create from "%s" --volumename "%s" --format "%s" "%s"' % (dist_dir, name, dmg_format, dmg_real))
+    # As of macOS 27, hdiutil is deprecated.  However, it stays here for now
+    # until I can work out how to get diskutil to preserve the background and
+    # icon placement (i.e., the custom .DS_Store).
+    os.system('hdiutil create -srcfolder "%s" -volname "%s" -format "%s" "%s"' % (dist_dir, name, dmg_format, dmg_real))
+    # os.system('diskutil image create from "%s" --volumename "%s" --format "%s" "%s"' % (dist_dir, name, dmg_format, dmg_real))
     print("Done.")
 
 if __name__ == "__main__":
