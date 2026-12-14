@@ -75,7 +75,7 @@ def main():
     # Detect the custom python version, if any.
     pyType = ''
     rePyVersion = re.compile('^(\\d+)\\.(\\d+)$')
-    for fwName in [ 'Python', 'Python3', 'Python2' ]:
+    for fwName in [ 'Python', 'Python3' ]:
         pyVersions = app + '/Contents/Frameworks/' + \
             fwName + '.framework/Versions'
         if os.path.exists(pyVersions):
@@ -87,15 +87,21 @@ def main():
                     pyMajor = m.group(1)
                     pyMinor = m.group(2)
                     pyType = '_py' + str(pyMajor) + str(pyMinor)
-                    # The sandboxed bundles strip out the python bin/ folder.
-                    if not os.path.exists(pyVersions + '/' + m.group(0) + '/bin'):
-                        print("Detected sandboxing")
-                        pyType = pyType + '_sandbox'
                     break
             else:
                 print('Python framework has unknown version')
                 sys.exit(1)
             break
+
+    # Detect sandboxing.
+    with open(app + '/Contents/Resources/regina-python', 'r') as file:
+        line = file.readline()
+        while line:
+            if '$sandboxed = 1;' in line:
+                print("Detected sandboxing")
+                pyType = pyType + '_sandbox'
+                break
+            line = file.readline()
 
     # Choose sensible names for the final DMGs.
     dmg_real = name + "-" + appVersion + pyType + ".dmg";
@@ -126,7 +132,7 @@ def main():
     os.system('cp background.png "%s/.background"' % dist_dir)
     os.system('cp dotDS_Store "%s/.DS_Store"' % dist_dir)
     os.system('cp -a "%s" "%s"' % (app, dist_dir))
-    
+
     # figure out the needed size:
     raw_size = os.popen("du -sh " + dist_dir).read()
     size, units = re.search("([0-9.]+)([KMG])", raw_size).groups()
@@ -135,13 +141,9 @@ def main():
     # Run the main script:
     print("Building the DMG...")
     dmg_format = 'UDZO' # 'UDRW' if you want to edit the .DS_Store
-    os.system('hdiutil create -srcfolder "%s" -volname "%s" -format "%s" "%s"' % (dist_dir, name, dmg_format, dmg_real))
+    os.system('diskutil image create from "%s" --volumename "%s" --format "%s" "%s"' % (dist_dir, name, dmg_format, dmg_real))
     print("Done.")
-              
-    
-    
+
 if __name__ == "__main__":
     main()
-
-
 
