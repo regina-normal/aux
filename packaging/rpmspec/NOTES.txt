@@ -104,6 +104,8 @@ To add appstream metadata to a repository, on an openSUSE machine:
     modifyrepo_c --compress-type=gz path/to/appdata.xml.gz .../repodata/
     modifyrepo_c --compress-type=gz path/to/appdata-icons.tar.gz .../repodata/
     gpg --detach-sign --armor path/to/repo_root/repodata/repomd.xml
+- It appears that the same appstream data can be used with multiple openSUSE
+  16.x versions.
 
 To allow a virtual debian machine to access the host's private GPG keys:
 
