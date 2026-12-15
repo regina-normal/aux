@@ -128,6 +128,11 @@ To allow a virtual debian machine to access the host's private GPG keys:
 - From the host, ssh into the VM
 - If the remote port forwarding fails, try adding to sshd_config on the VM:
     StreamLocalBindUnlink yes
+- If the socket does not exist on the host ("connect to
+  /Users/bab/.gnupg/S.gpg-agent.extra port -2 failed: No such file or
+  directory"), try manually launching the agent on the host to see if this
+  creates the socket:
+    gpg-connect-agent /bye
 
 To import a key on a user machine to verify signatures:
   rpm --import path/to/regina-key.txt
