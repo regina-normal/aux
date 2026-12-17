@@ -27,10 +27,12 @@ fi
 case "$flavour" in
   Fedora*)
     flavour=Fedora
+    appstreambase=appstream
     specbase=regina-fedora
     ;;
   openSUSE*)
     flavour=openSUSE
+    appstreambase=appdata
     specbase=regina-suse
     ;;
   *)
@@ -78,6 +80,10 @@ case "$flavour" in
 esac
 
 cd rpmbuild
+if [ -e appstream ]; then
+  echo 'ERROR: Pre-existing rpmbuild/appstream'
+  exit 1
+fi
 cp /src/pkg/regina-"$version".tar.gz SOURCES
 if [ -n "$patches" ]; then
   for i in $patches; do cp /src/pkg/"$i" SOURCES; done
@@ -91,6 +97,14 @@ echo 'Happy to purge source & build directories?'
 read
 
 rm -rf BUILDROOT BUILD SPECS SOURCES
+
+echo
+echo 'Generating appstream data...'
+mkdir appstream
+cd appstream
+appstream-builder --origin=regina --basename="$appstreambase" --packages-dir=../RPMS
+rm -rf cache tmp
+cd ..
 
 echo
 echo 'BEFORE quitting, from the host machine, run:'
