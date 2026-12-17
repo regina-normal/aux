@@ -19,7 +19,7 @@ override_dh_auto_configure:
 		-DPACKAGE_NAME=regina-normal -DPACKAGING_MODE=1 \
 		-DPython_EXECUTABLE=/usr/bin/python${pyver} \
 		-DBUILD_INFO="Upstream Ubuntu 24.04 package" \
-		-DDISABLE_RPATH=1
+		-DDISABLE_RPATH=1 -DREGINA_ONLINE_DOCS=1
 
 override_dh_auto_build:
 	dh_auto_build -- VERBOSE=1

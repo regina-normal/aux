@@ -1,0 +1,143 @@
+Description: direct users to read docs online instead of opening the local copy
+Author: Ben Burton <bab@debian.org>
+Origin: upstream
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- regina-normal-8.0/CMakeLists.txt
++++ regina-normal-8.0/CMakeLists.txt
+@@ -127,6 +127,15 @@ IF(NOT PYTHON_CORE_IN_ZIP)
+     FORCE)
+ ENDIF(NOT PYTHON_CORE_IN_ZIP)
+ 
++# On some platforms, the help menu needs to send users online to read the docs
++# instead of reading local copies (e.g., on Ubuntu, where the default web
++# browser is so locked down that it cannot read files in /usr/share/doc/).
++IF(NOT REGINA_ONLINE_DOCS)
++  SET (REGINA_ONLINE_DOCS OFF CACHE STRING
++    "Directs users to read documentation online instead of opening the locally installed copy."
++    FORCE)
++ENDIF(NOT REGINA_ONLINE_DOCS)
++
+ # The iOS build of Regina links the python module directly into the GUI,
+ # and there is a flag in regina-config.h to indicate this.
+ # Such a configuration is not, however, supported by regina's cmake build
+--- regina-normal-8.0/engine/regina-config.h.in
++++ regina-normal-8.0/engine/regina-config.h.in
+@@ -80,6 +80,10 @@
+    interface. */
+ #cmakedefine PYTHON_STATIC_LINK
+ 
++/* Define if users should be directed to read documentation online instead of
++   opening the locally installed copy. */
++#cmakedefine REGINA_ONLINE_DOCS
++
+ /* Define as const if the declaration of iconv() needs const, or empty if not. */
+ #define ICONV_CONST @ICONV_CONST@
+ 
+--- regina-normal-8.0/qtui/pythonmanager.cpp
++++ regina-normal-8.0/qtui/pythonmanager.cpp
+@@ -54,6 +54,9 @@ void PythonManager::deregisterConsole(PythonConsole* console) {
+ }
+ 
+ void PythonManager::openPythonReference(QWidget* topLevelWindow) {
++#if defined(REGINA_ONLINE_DOCS)
++    openPythonReferenceOnline(topLevelWindow);
++#else
+     QString docDir =
+         QFile::decodeName(regina::GlobalDirs::engineDocs().c_str());
+     QString index = docDir + "/index.html";
+@@ -62,15 +65,20 @@ void PythonManager::openPythonReference(QWidget* topLevelWindow) {
+         QDesktopServices::openUrl(QUrl::fromLocalFile(index));
+     } else {
+         // Fall back to the version of the API docs on the website.
+-        if (! QDesktopServices::openUrl(QUrl(
+-                "https://regina-normal.github.io/" PACKAGE_VERSION
+-                "/engine-docs/index.html"))) {
+-            ReginaSupport::warn(topLevelWindow,
+-                QObject::tr("I could not find the Python API reference."),
+-                QObject::tr("<qt>It should be installed in: <tt>%1/</tt><p>"
+-                "Please mail the authors for assistance.</qt>")
+-                .arg(docDir.toHtmlEscaped()));
+-        }
++        openPythonReferenceOnline(topLevelWindow);
++    }
++#endif
++}
++
++void PythonManager::openPythonReferenceOnline(QWidget* topLevelWindow) {
++    static const char* page = "https://regina-normal.github.io/"
++        PACKAGE_VERSION "/engine-docs/index.html";
++    if (! QDesktopServices::openUrl(QUrl(page))) {
++        ReginaSupport::warn(topLevelWindow,
++            QObject::tr("I could not find the Python API reference."),
++            QObject::tr("<qt>It should be available online at: "
++                "<tt>%1</tt><p>Please mail the authors for "
++                "assistance.</qt>").arg(page));
+     }
+ }
+ 
+--- regina-normal-8.0/qtui/pythonmanager.h
++++ regina-normal-8.0/qtui/pythonmanager.h
+@@ -120,6 +120,7 @@ class PythonManager {
+          * documentation.
+          */
+         static void openPythonReference(QWidget* topLevelWindow);
++        static void openPythonReferenceOnline(QWidget* topLevelWindow);
+ };
+ 
+ #endif
+--- regina-normal-8.0/qtui/reginaprefset.cpp
++++ regina-normal-8.0/qtui/reginaprefset.cpp
+@@ -70,6 +70,9 @@ QFont ReginaPrefSet::fixedWidthFont() {
+ 
+ void ReginaPrefSet::openHandbook(const char* section, const char* handbook,
+         QWidget* parentWidget) {
++#if defined(REGINA_ONLINE_DOCS)
++    openHandbookOnline(section, handbook, parentWidget);
++#else
+     QString handbookName = (handbook ? handbook : "regina");
+ 
+     QString home = QFile::decodeName(regina::GlobalDirs::home().c_str());
+@@ -102,15 +105,22 @@ void ReginaPrefSet::openHandbook(const char* section, const char* handbook,
+         }
+     } else {
+         // Fall back to the version of the handbook on the website.
+-        if (! QDesktopServices::openUrl(QUrl(QString(
+-                "https://regina-normal.github.io/" PACKAGE_VERSION
+-                "/docs/%1/%2.html").arg(handbookName).arg(section)))) {
+-            ReginaSupport::warn(parentWidget,
+-                QObject::tr("I could not find the requested documentation."),
+-                QObject::tr("<qt>It should be installed at: "
+-                    "<tt>%1</tt><p>Please mail the authors for "
+-                    "assistance.</qt>").arg(index.toHtmlEscaped()));
+-        }
++        openHandbookOnline(section, handbook, parentWidget);
++    }
++#endif
++}
++
++void ReginaPrefSet::openHandbookOnline(const char* section,
++        const char* handbook, QWidget* parentWidget) {
++    QString handbookName = (handbook ? handbook : "regina");
++    QString page = QString("https://regina-normal.github.io/" PACKAGE_VERSION
++        "/docs/%1/%2.html").arg(handbookName).arg(section);
++    if (! QDesktopServices::openUrl(QUrl(page))) {
++        ReginaSupport::warn(parentWidget,
++            QObject::tr("I could not find the requested documentation."),
++            QObject::tr("<qt>It should be available online at: "
++                "<tt>%1</tt><p>Please mail the authors for "
++                "assistance.</qt>").arg(page.toHtmlEscaped()));
+     }
+ }
+ 
+--- regina-normal-8.0/qtui/reginaprefset.h
++++ regina-normal-8.0/qtui/reginaprefset.h
+@@ -344,6 +344,8 @@ class ReginaPrefSet : public QObject {
+          */
+         static void openHandbook(const char* section, const char* handbook,
+             QWidget* parentWidget);
++        static void openHandbookOnline(const char* section,
++            const char* handbook, QWidget* parentWidget);
+ 
+         /**
+          * Inform everyone who needs to know that this preference set

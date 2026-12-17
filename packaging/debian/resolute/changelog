@@ -1,3 +1,10 @@
+regina-normal (8.0-1~ubuntu26.04.1~regina2) resolute; urgency=low
+
+  * The Help menu in the GUI now directs users online for documentation, since
+    the default browser in ubuntu cannot read files in /usr/share/doc/.
+
+ -- Ben Burton <bab@debian.org>  Fri, 18 Dec 2026 07:58:32 +1000
+
 regina-normal (8.0-1~ubuntu26.04.1~regina1) resolute; urgency=low
 
   * New upstream release, packaged for resolute.
